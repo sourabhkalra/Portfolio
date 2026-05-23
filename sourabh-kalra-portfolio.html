@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sourabh Kalra — Prompt Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0c0b;--surface:#141412;--card:#1a1917;--border:#2a2826;--border2:#3a3835;
+  --text:#e8e4dc;--text2:#9a9590;--text3:#5a5652;
+  --green:#3dd68c;--green-dim:#1a4a2e;--amber:#f5a623;--amber-dim:#3d2a0a;
+  --blue:#60a5fa;--blue-dim:#1a2d4a;--red:#f87171;--red-dim:#3d1a1a;
+  --mono:'Space Mono',monospace;--sans:'DM Sans','Helvetica Neue',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;min-height:100vh}
+nav{position:sticky;top:0;z-index:100;background:rgba(12,12,11,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text);letter-spacing:-.3px;cursor:pointer}
+.nav-brand span{color:var(--text3);font-weight:400}
+.nav-links{display:flex;gap:4px}
+.nav-link{padding:6px 12px;font-size:13px;color:var(--text2);cursor:pointer;border-radius:6px;border:none;background:none;font-family:var(--sans);transition:all .15s}
+.nav-link:hover{color:var(--text);background:var(--card)}
+.hire-btn{padding:8px 18px;background:var(--text);color:var(--bg);border:none;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans);transition:opacity .15s}
+.hire-btn:hover{opacity:.82}
+#about{padding:7rem 2rem 4.5rem;max-width:900px;margin:0 auto}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::after{content:'';flex:1;max-width:80px;height:1px;background:var(--border2)}
+.hero-title{font-size:clamp(34px,5vw,60px);font-weight:300;line-height:1.08;letter-spacing:-1.8px;margin-bottom:1.5rem;color:var(--text)}
+.hero-title strong{font-weight:700}
+.hero-title em{font-style:normal;color:var(--text3)}
+.hero-body{font-size:17px;color:var(--text2);max-width:520px;line-height:1.72;margin-bottom:2.5rem}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{padding:12px 26px;background:var(--text);color:var(--bg);border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans);transition:opacity .15s}
+.btn-primary:hover{opacity:.85}
+.btn-ghost{padding:11px 24px;background:transparent;color:var(--text);border:1px solid var(--border2);border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.btn-ghost:hover{border-color:var(--text);background:var(--card)}
+.hero-stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat-val{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--text)}
+.stat-label{font-size:12px;color:var(--text3);margin-top:4px;line-height:1.4}
+.skills-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.1rem 2rem;display:flex;gap:2.25rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.skills-strip::-webkit-scrollbar{display:none}
+.skill-item{font-family:var(--mono);font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.skill-dot{color:var(--text2);margin-right:.6rem}
+.section{max-width:900px;margin:0 auto;padding:5rem 2rem}
+.sec-eye{font-family:var(--mono);font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem}
+.sec-head{font-size:clamp(22px,3vw,30px);font-weight:500;letter-spacing:-.5px;margin-bottom:.75rem;color:var(--text)}
+.sec-sub{font-size:15px;color:var(--text2);max-width:480px;line-height:1.65}
+.proj-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:2rem;margin-bottom:1.75rem}
+.pnav-btn{padding:8px 16px;border:1px solid var(--border);border-radius:8px;background:var(--card);cursor:pointer;font-size:13px;color:var(--text2);font-family:var(--sans);font-weight:500;transition:all .15s;display:flex;align-items:center;gap:8px}
+.pnav-btn:hover{border-color:var(--border2);color:var(--text)}
+.pnav-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.pnav-num{font-family:var(--mono);font-size:10px;opacity:.55}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.proj-header{padding:1.75rem;border-bottom:1px solid var(--border)}
+.proj-badge{display:inline-flex;padding:3px 10px;border-radius:20px;background:var(--surface);border:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:1rem}
+.proj-title{font-size:22px;font-weight:600;letter-spacing:-.4px;margin-bottom:.5rem;color:var(--text)}
+.proj-desc{font-size:14px;color:var(--text2);line-height:1.6;max-width:560px}
+.proj-tags{margin-top:.875rem;display:flex;gap:6px;flex-wrap:wrap}
+.tag{padding:3px 10px;border-radius:4px;font-family:var(--mono);font-size:11px;font-weight:700}
+.tb{background:var(--blue-dim);color:var(--blue)}
+.tg{background:var(--green-dim);color:var(--green)}
+.ta{background:var(--amber-dim);color:var(--amber)}
+.tr{background:var(--red-dim);color:var(--red)}
+.proj-tabs{display:flex;border-bottom:1px solid var(--border);padding:0 1.75rem;overflow-x:auto;scrollbar-width:none}
+.proj-tabs::-webkit-scrollbar{display:none}
+.ptab{padding:12px 16px;font-size:13px;font-weight:500;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--sans)}
+.ptab:hover{color:var(--text)}
+.ptab.active{color:var(--text);border-bottom-color:var(--text)}
+.tab-body{padding:1.75rem}
+.sec-label{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.875rem}
+.arch-flow{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem}
+.arch-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.arch-node{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;font-family:var(--mono);white-space:nowrap;border:1px solid}
+.ni{background:var(--blue-dim);color:var(--blue);border-color:#1e3a5a}
+.ne{background:var(--amber-dim);color:var(--amber);border-color:#4a3010}
+.nv{background:var(--green-dim);color:var(--green);border-color:#1a3d26}
+.no{background:#1a1030;color:#a78bfa;border-color:#2d1f50}
+.ng{background:var(--red-dim);color:var(--red);border-color:#4a1a1a}
+.nh{background:#1a0d1a;color:#e879f9;border-color:#3a1540}
+.nn{background:var(--surface);color:var(--text2);border-color:var(--border)}
+.arch-arr{font-family:var(--mono);font-size:13px;color:var(--text3)}
+.info-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-top:.75rem}
+.info-label{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.5rem}
+.info-text{font-size:13px;color:var(--text2);line-height:1.65}
+.mono-block{background:#080807;border:1px solid var(--border);border-radius:10px;padding:1.25rem;font-family:var(--mono);font-size:12px;line-height:1.8;color:#c8c4bc;overflow-x:auto;white-space:pre;margin-bottom:.75rem}
+.mc{color:#6a9955}.mk{color:#9cdcfe}.mv{color:#ce9178}.ml{color:#dcdcaa}
+.process-list{display:flex;flex-direction:column;gap:1.25rem}
+.process-item{display:flex;gap:1rem;align-items:flex-start}
+.pstep-n{width:28px;height:28px;border-radius:50%;background:var(--surface);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--text2);flex-shrink:0;margin-top:2px}
+.pstep-t{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.pstep-d{font-size:13px;color:var(--text2);line-height:1.6}
+.demo-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem}
+.demo-ctrl{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+.demo-sel{padding:8px 12px;border:1px solid var(--border2);border-radius:7px;background:var(--card);color:var(--text);font-size:13px;font-family:var(--sans);cursor:pointer;flex:1;min-width:180px}
+.demo-sel option{background:var(--card)}
+.run-btn{padding:9px 20px;background:var(--text);color:var(--bg);border:none;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans);white-space:nowrap;transition:opacity .15s;min-width:70px}
+.run-btn:hover{opacity:.85}
+.run-btn:disabled{opacity:.4;cursor:not-allowed}
+.prompt-preview{background:#080807;border:1px solid var(--border);border-radius:8px;padding:.875rem;font-family:var(--mono);font-size:11px;color:var(--text3);line-height:1.65;max-height:88px;overflow-y:auto;white-space:pre-wrap;margin-bottom:.875rem}
+.output-area{background:#080807;border:1px solid var(--border);border-radius:8px;padding:1rem;min-height:80px;font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--text);white-space:pre-wrap;transition:border-color .2s}
+.output-area.idle{color:var(--text3);font-style:italic}
+.cursor-blink{display:inline-block;width:8px;height:14px;background:var(--text);margin-left:2px;animation:blink .7s step-end infinite;vertical-align:text-bottom}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center}
+.kpi-val{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--text);line-height:1}
+.kpi-lbl{font-size:12px;color:var(--text3);margin-top:6px;line-height:1.4}
+.del-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:.75rem}
+.del-t{font-size:13px;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.del-d{font-size:13px;color:var(--text2);line-height:1.6}
+.pitch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2rem}
+.pitch-sm{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;cursor:pointer;transition:all .2s}
+.pitch-sm:hover{border-color:var(--border2);transform:translateY(-2px)}
+.pitch-sm.sel{border-color:var(--text2)}
+.pc-num{font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:.4rem}
+.pc-t{font-size:14px;font-weight:600;color:var(--text);margin-bottom:.35rem}
+.pc-d{font-size:12px;color:var(--text2);line-height:1.5}
+.pitch-full{background:linear-gradient(135deg,#191610 0%,#0e0c09 100%);border:1px solid var(--border2);border-radius:16px;padding:2.5rem;margin-bottom:1rem;margin-top:1.5rem}
+.pitch-hl{font-size:clamp(18px,2.5vw,26px);font-weight:600;letter-spacing:-.4px;line-height:1.25;margin-bottom:.625rem;color:var(--text)}
+.pitch-sub{font-size:14px;color:var(--text2);margin-bottom:1.75rem;line-height:1.6}
+.pitch-pts{list-style:none;display:flex;flex-direction:column;gap:.625rem;margin-bottom:2rem}
+.pitch-pts li{font-size:14px;color:var(--text2);padding-left:1.5rem;position:relative;line-height:1.55}
+.pitch-pts li::before{content:'→';position:absolute;left:0;color:var(--text3);font-family:var(--mono)}
+.pitch-bot{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+.pitch-price{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--text)}
+.pitch-cta{padding:10px 22px;background:var(--text);color:var(--bg);border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+.pitch-cta:hover{opacity:.85}
+.pitch-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center}
+.contact-t{font-size:28px;font-weight:500;letter-spacing:-.5px;margin-bottom:.75rem}
+.contact-s{font-size:15px;color:var(--text2);margin-bottom:2rem;line-height:1.65;max-width:400px;margin-left:auto;margin-right:auto}
+.contact-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.c-link{padding:10px 20px;border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:14px;text-decoration:none;font-weight:500;transition:all .15s}
+.c-link:hover{background:var(--surface);border-color:var(--text)}
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text3)}
+.divider{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
+@media(max-width:640px){
+  .hero-stats{gap:1.5rem}.kpi-grid{grid-template-columns:1fr 1fr}
+  .pitch-grid,.pitch-info-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  #about{padding:5rem 1.25rem 3rem}.section{padding:3.5rem 1.25rem}.tab-body{padding:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand" onclick="sTo('about')">SK<span>_portfolio</span></div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="sTo('about')">About</button>
+    <button class="nav-link" onclick="sTo('projects')">Projects</button>
+    <button class="nav-link" onclick="sTo('pitch')">Hire</button>
+    <button class="nav-link" onclick="sTo('contact')">Contact</button>
+  </div>
+  <button class="hire-btn" onclick="sTo('contact')">Hire Me</button>
+</nav>
+
+<div id="about">
+  <div style="max-width:900px;margin:0 auto;padding:7rem 2rem 4.5rem">
+    <div class="hero-eyebrow">Prompt Systems Engineer</div>
+    <h1 class="hero-title"><strong>Sourabh Kalra</strong><br><em>builds AI systems that work</em><br><em>for people who don't know</em><br><em>how to prompt.</em></h1>
+    <p class="hero-body">I design structured prompt architectures — layered systems that separate intent from execution, enforce output consistency, and fail gracefully. Not one-off prompts. Reusable, deployable systems.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="sTo('projects')">See the work</button>
+      <button class="btn-ghost" onclick="sTo('pitch')">Hire me for a project</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">5</div><div class="stat-label">Prompt systems<br>built &amp; delivered</div></div>
+      <div><div class="stat-val">~70%</div><div class="stat-label">Manual effort reduced<br>(Content Factory)</div></div>
+      <div><div class="stat-val">3-layer</div><div class="stat-label">Architecture standard<br>across all projects</div></div>
+      <div><div class="stat-val">0</div><div class="stat-label">Prompt expertise<br>required by end users</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="skills-strip">
+  <span class="skill-item"><span class="skill-dot">▸</span>Prompt Architecture</span>
+  <span class="skill-item"><span class="skill-dot">▸</span>Chain-of-Thought Design</span>
+  <span class="skill-item"><span class="skill-dot">▸</span>Output Validation</span>
+  <span class="skill-item"><span class="skill-dot">▸</span>Guardrails &amp; Fallbacks</span>
+  <span class="skill-item"><span class="skill-dot">▸</span>Human-in-the-Loop Systems</span>
+  <span class="skill-item"><span class="skill-dot">▸</span>LLM Workflow Design</span>
+  <span class="skill-item"><span class="skill-dot">▸</span>Modular Pipelines</span>
+  <span class="skill-item"><span class="skill-dot">▸</span>Context Engineering</span>
+  <span class="skill-item"><span class="skill-dot">▸</span>Decision Logic Design</span>
+  <span class="skill-item"><span class="skill-dot">▸</span>ChatGPT · Claude · Notion AI</span>
+</div>
+
+<div id="projects">
+  <div class="section">
+    <div class="sec-eye">Projects</div>
+    <div class="sec-head">Five systems. All production-ready.</div>
+    <p class="sec-sub">Each built, tested, and documented. Explore architecture, system prompt, build process, live demo, and KPIs for every project.</p>
+    <div class="proj-nav" id="proj-nav"></div>
+    <div id="proj-display"></div>
+  </div>
+</div>
+
+<div id="pitch" style="border-top:1px solid var(--border)">
+  <div class="section">
+    <div class="sec-eye">Hire Me</div>
+    <div class="sec-head">Pick a project. I'll build it for you.</div>
+    <p class="sec-sub">Each engagement is scoped, project-based, and delivered as a working system — not a document, not advice.</p>
+    <div class="pitch-grid" id="pitch-grid"></div>
+    <div id="pitch-full"></div>
+  </div>
+</div>
+
+<div id="contact">
+  <div class="section">
+    <div class="contact-wrap">
+      <div class="contact-t">Let's build something.</div>
+      <p class="contact-s">I work with teams who need AI systems that actually work — consistently, at scale, without prompt expertise required from end users.</p>
+      <div class="contact-links">
+        <a href="mailto:work.sourabhkalra@gmail.com" class="c-link">work.sourabhkalra@gmail.com</a>
+        <a href="https://linkedin.com/in/sourabhkalra" target="_blank" class="c-link">LinkedIn ↗</a>
+        <a href="tel:+919728453448" class="c-link">+91 97284 53448</a>
+        <a href="https://www.notion.so/Sourabh-Kalra-Prompt-Systems-Engineer-362083db133681efaf8ee147026f2a80" target="_blank" class="c-link">Notion Portfolio ↗</a>
+      </div>
+      <p style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:1.5rem">Hisar, Haryana · Available for remote engagements worldwide</p>
+    </div>
+  </div>
+</div>
+
+<footer>Sourabh Kalra — Prompt Systems Engineer &nbsp;·&nbsp; work.sourabhkalra@gmail.com &nbsp;·&nbsp; Standalone portfolio — host anywhere</footer>
+
+<script>
+function sTo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+
+var DEMOS = [
+  [
+    "INTENT CLASSIFIED\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntask_type: product_description\ntone: casual\naudience: Gen Z\ndepth: surface\n\nVALIDATION: PASS \u2713\n\n\u2500\u2500\u2500 OUTPUT \u2500\u2500\u2500\n\nSilence, Finally.\n\n\u2022 Blocks out your entire playlist of life distractions \u2014 commute chaos, open offices, that one coworker\n\u2022 30-hour battery so you forget it needs charging (until it reminds you)\n\nGrab yours before your focus does. \u2192",
+    "INTENT CLASSIFIED\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntask_type: technical_summary\ntone: precise\naudience: engineers\ndepth: expert\n\nVALIDATION: PASS \u2713\n\n\u2500\u2500\u2500 OUTPUT \u2500\u2500\u2500\n\nActive Noise Cancellation: Mechanism and Constraints\n\nFeedforward ANC uses external microphones to sample ambient sound and generate an anti-phase signal before it reaches the ear canal. Feedback ANC samples from inside the ear cup, correcting residual noise post-eardrum proximity. Hybrid implementations combine both paths for broader frequency coverage.\n\nKey Specs:\n\u2022 Attenuation range: 20\u201340 dB across 20Hz\u20131kHz (performance degrades above 1kHz)\n\u2022 Latency requirement: <40\u00b5s for effective cancellation without audible artifacts\n\u2022 SNR dependency: effectiveness drops in non-stationary noise environments\n\nLimitation: ANC introduces a measurable noise floor increase due to circuit self-noise. In ultra-quiet environments this floor becomes perceptible.",
+    "INTENT CLASSIFIED\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntask_type: UNCLEAR\ntone: UNSPECIFIED\naudience: UNSPECIFIED\ndepth: UNSPECIFIED\n\nVALIDATION: FAIL \u2717\nMissing 3 required intent fields\n\n\u2500\u2500\u2500 FALLBACK TRIGGERED \u2500\u2500\u2500\n\nI need clarification on [tone + audience + depth] before proceeding.\n\nTo generate a useful output about headphones, I need:\n\n1. What TYPE of content?\n   (product description / review / technical spec / social post / ad copy)\n\n2. Who is the AUDIENCE?\n   (consumers / engineers / B2B buyers / Gen Z / professionals)\n\n3. What DEPTH?\n   (surface overview / detailed features / expert technical)\n\nThe system won\u2019t guess and produce inconsistent output.\nWhich of these fits?\n\u2192 \"Quick marketing blurb for Instagram\"\n\u2192 \"Technical spec sheet for a product page\"\n\u2192 \"Email to enterprise buyers about noise-cancelling for offices\""
+  ],
+  [
+    "AI DRAFT\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSummary: The user\u2019s onboarding experience was positive overall \u2014 smooth setup and clean UI \u2014 but flagged a specific performance issue with the export feature.\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nCONFIDENCE SIGNAL\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nCONFIDENCE: HIGH\nREASON: Feedback is explicit, specific, and contains no ambiguous language \u2014 three clear data points with no inference required.\nHUMAN_REVIEW_NEEDED: NO\nESCALATION_PATH: N/A \u2014 route directly to product team as a performance bug report.\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+    "AI DRAFT\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSatisfaction Assessment: Neutral-to-positive (estimated 3/5)\n\u201cIt\u2019s fine\u201d signals acceptance without enthusiasm \u2014 neither a complaint nor an endorsement.\n\nSuggested Follow-Up:\n\u201cThanks for sharing that. Is there anything specific we could improve to make your experience more than fine? We\u2019re always looking to do better.\u201d\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nCONFIDENCE SIGNAL\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nCONFIDENCE: MEDIUM\nREASON: Satisfaction rating inferred from minimal input \u2014 \u201cit\u2019s fine\u201d is ambiguous; could indicate suppressed dissatisfaction or genuine neutrality.\nHUMAN_REVIEW_NEEDED: YES\nESCALATION_PATH: Customer success rep \u2014 review before sending. Check account history for prior complaints before assuming neutrality.\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+    "AI DRAFT\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u201cI\u2019m sorry to hear you\u2019re frustrated \u2014 that\u2019s not the experience we want for you. I\u2019d like to make this right. Could you share your order details so I can look into what happened and process your refund as quickly as possible?\u201d\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nCONFIDENCE SIGNAL\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nCONFIDENCE: LOW\nREASON: Refund requests carry financial and legal implications. Emotional language (\u201cunacceptable\u201d) signals elevated frustration \u2014 resolution requires human judgment on tone, policy eligibility, and de-escalation approach.\nHUMAN_REVIEW_NEEDED: YES\nESCALATION_PATH: Senior support agent or customer success lead. Do NOT auto-send. Review refund eligibility against account record before responding.\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501"
+  ],
+  [
+    "Most AI tools don\u2019t fail because they\u2019re bad at their job.\n\nThey fail because enterprises ask them to do 40 different jobs with zero consistent instruction. The tool doesn\u2019t have a problem. The system around it does.\n\nBuild the system first. The tool gets better automatically.\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nSELF-EVALUATION\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nClarity: 5/5 \u2014 Single argument, no ambiguity\nBrand fit: 5/5 \u2014 Direct, confident, active voice, zero hedging, zero filler\nInsight density: 4/5 \u2014 Core mechanism stated clearly; could add one concrete signal\nAll scores \u2265 3 \u2192 PUBLISH ELIGIBLE \u2713\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+    "Prompt engineering isn\u2019t a skill. It\u2019s a systems design problem.\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nSELF-EVALUATION\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nClarity: 5/5 \u2014 One clean reframe, immediately understood\nBrand fit: 5/5 \u2014 Direct, confident, zero hedging, 9 words\nInsight density: 5/5 \u2014 Reframes the whole category in a single line\nCharacter count: 47 \u2713 (limit: 280)\nAll scores \u2265 3 \u2192 PUBLISH ELIGIBLE \u2713\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+    "5 EMAIL SUBJECT LINE VARIANTS\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nBrand voice: direct, confident\n\n1. \"Why your team\u2019s AI outputs are inconsistent (and how to fix it)\"\n   Clarity: 5/5 | Brand fit: 5/5\n   \u2192 Problem-led, specific, no clickbait \u2713\n\n2. \"The prompt architecture guide your team actually needs\"\n   Clarity: 4/5 | Brand fit: 5/5\n   \u2192 Confident, positions against generic guides \u2713\n\n3. \"AI prompts for teams who don\u2019t want to think about AI prompts\"\n   Clarity: 5/5 | Brand fit: 4/5\n   \u2192 Audience-pain-led, slightly informal \u2713\n\n4. \"Your team is prompting blind. Here\u2019s the fix.\"\n   Clarity: 5/5 | Brand fit: 5/5\n   \u2192 Highest urgency, strongest open-rate signal \u2713\n\n5. \"Build once. Your whole team prompts consistently.\"\n   Clarity: 4/5 | Brand fit: 4/5\n   \u2192 Outcome-led, slightly abstract without context \u2713\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nRECOMMENDED: #4 \u2014 highest specificity + urgency\nFALLBACK: #1 for warmer lists\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501"
+  ],
+  [
+    "PIPELINE STEP 1 \u2014 IDEATION OUTPUT\nSeed: \u201cMost people use AI wrong \u2014 they treat it like a search engine.\u201d\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nAngle 01: The search engine trap | short-form video | broad\nAngle 02: What AI is actually good at (hint: not finding things) | thread | niche\nAngle 03: The one reframe that changed how I use AI every day | post | broad\nAngle 04: Stop asking AI questions. Start giving it jobs. | post | broad\nAngle 05: Why your AI outputs feel random (it\u2019s not the AI) | thread | niche\nAngle 06: The difference between prompting and instructing | short video | niche\nAngle 07: How to use AI like a system, not a tool | email | expert\nAngle 08: AI gave me a bad answer. That was my fault. | post | broad\nAngle 09: The mental model shift that makes AI 10x more useful | thread | broad\nAngle 10: Why I stopped asking ChatGPT things and started assigning it roles | video | broad\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n10 angles generated \u2713\nRecommended for Step 2: Angle 04 (highest broad appeal + clear CTA hook)\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+    "PIPELINE STEP 3 \u2014 CAPTION STACK\nCore insight: \u201cPrompt engineering is a systems design problem. The prompt is the last thing you should write, not the first.\u201d\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nLINKEDIN:\nMost people start with the prompt. That\u2019s the mistake.\nDesign the system first \u2014 what inputs does it need, what outputs does it produce, what breaks it.\nThe prompt is the last 10% of the work.\n\nTWITTER/X:\nThe prompt is the last thing you should write.\nDesign the system first.\n\nINSTAGRAM:\nYou don\u2019t have a prompting problem.\nYou have a systems problem.\nBuild the architecture before you write a single word.\n\nEMAIL SUBJECT:\nYou\u2019re writing prompts in the wrong order\n\nSHORT VIDEO DESCRIPTION:\nWhy prompt engineering starts long before you open ChatGPT \u2014 the systems design framework that makes every prompt more reliable.\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n5 captions generated \u2713 \u2014 all platform-optimised, same core message",
+    "PIPELINE STEP 5 \u2014 BATCH AUDIT\nTopic: AI productivity for non-technical founders\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nOutput 01 | LinkedIn post       | Step 2 |  87 words | Confidence: 5/5 | Publish-ready: YES \u2713\nOutput 02 | Twitter thread open | Step 2 |  42 words | Confidence: 5/5 | Publish-ready: YES \u2713\nOutput 03 | Instagram caption   | Step 4 |  61 words | Confidence: 4/5 | Publish-ready: YES \u2713\nOutput 04 | Email newsletter    | Step 2 | 112 words | Confidence: 4/5 | Publish-ready: YES \u2713\nOutput 05 | Video description   | Step 3 |  38 words | Confidence: 5/5 | Publish-ready: YES \u2713\nOutput 06 | Subject lines (x5)  | Step 3 |  \u2014        | Confidence: 3/5 | Publish-ready: REVIEW \u26a0\n\nNote: Subject lines #2 and #4 need brand voice check before publishing.\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nSESSION TOTAL: 6 packages | 5 publish-ready | 1 flagged for review\nEstimated manual time saved: ~3.5 hours\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501"
+  ],
+  [
+    "CHARACTER CARD\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nName: Chester\nTraits: Load-bearing \u00b7 Enduring \u00b7 Quietly envious\nTone: Weary\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nSCRIPT [voiceover \u2014 74 words]\n\nThey bought a standing desk last month.\nVery exciting for everyone, apparently.\n\nI\u2019ve been here since the Series A. I\u2019ve held three CTOs, two pivots, and one all-nighter that shall not be named. My lumbar support has seen things.\n\nThey talk about \u201cposture\u201d now. About \u201cmovement.\u201d As if sitting still and holding the weight of someone else\u2019s ambition for eight hours straight doesn\u2019t count as movement.\n\nI count it.\nI\u2019ve always counted it.",
+    "CHARACTER CARD\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nName: Vera\nTraits: Patient \u00b7 Pristine \u00b7 Quietly desperate\nTone: Philosophical\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nSCRIPT [voiceover \u2014 68 words]\n\nPeople confuse untouched with unready.\n\nI\u2019ve been on this desk for two years. Not forgotten \u2014 consulted. He picks me up when the ideas feel important enough. Sets me back down when they don\u2019t feel important enough yet.\n\nI am 192 pages of potential he is protecting from himself.\n\nThis is the particular loneliness of beautiful objects: to be preserved from the very thing that would make you real.",
+    "CHARACTER CARD\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\nName: Pavel\nTraits: Resigned \u00b7 Self-aware \u00b7 Darkly amused\nTone: Sardonic\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\nSCRIPT [voiceover \u2014 71 words]\n\nThere were forty-seven of us.\n\nKaren went to a dentist appointment reminder. Marcus held someone\u2019s Wi-Fi password. Little Yelena, third from the top, got her moment. \u201cBuy oat milk.\u201d Profound.\n\nAnd now it\u2019s just me. The last one. The one they keep almost using but don\u2019t quite need badly enough.\n\nI\u2019ve watched them reach for the Post-it app on their phone three times this week.\n\nI know what I am."
+  ]
+];
+
+var PROJECTS = [
+  {id:'prf',short:'Prompt Reliability',num:'01',title:'Prompt Reliability Framework for Teams',desc:'A layered architecture that decouples intent from execution \u2014 making AI output consistent regardless of who prompts it.',tags:[['prompt-architecture','b'],['guardrails','g'],['teams','a'],['validation','r']],kpis:[{v:'~70%',l:'Output inconsistency reduced'},{v:'3-layer',l:'Intent / Execute / Validate'},{v:'0',l:'Prompt expertise required'}],arch:[[{t:'User Intent',c:'ni'},{t:'\u2192',c:'a'},{t:'Intent Parser',c:'nn'},{t:'\u2192',c:'a'},{t:'Execution Prompt',c:'ne'}],[{t:'Execution Prompt',c:'ne'},{t:'\u2192',c:'a'},{t:'LLM Output',c:'nn'},{t:'\u2192',c:'a'},{t:'Validation Layer',c:'nv'}],[{t:'Validation Layer',c:'nv'},{t:'\u2192',c:'a'},{t:'Pass \u2713',c:'no'},{t:'or \u2192',c:'a'},{t:'Fallback Trigger',c:'ng'}]],archR:'Most prompt failures happen because intent and execution are collapsed into one prompt. Separating them into discrete layers means the execution prompt never changes \u2014 only the intent input changes. This is what makes it scalable across teams with no prompt expertise.',prompt:'<span class="mc"># SYSTEM \u2014 Prompt Reliability Framework v1</span>\n<span class="mk">ROLE:</span> <span class="mv">You are a structured output engine. Interpret USER INTENT and produce output matching the FORMAT SCHEMA exactly.</span>\n\n<span class="mk">LAYER 1 \u2014 Intent Classification:</span>\n  <span class="mv">Identify: task_type | tone | depth | audience</span>\n  <span class="mv">If intent is ambiguous \u2192 request clarification before proceeding</span>\n\n<span class="mk">LAYER 2 \u2014 Execution Rules:</span>\n  <span class="mv">Follow FORMAT SCHEMA strictly (no improvisation)</span>\n  <span class="mv">Apply TONE PROFILE to every sentence</span>\n  <span class="mv">Depth = [surface | detailed | expert] per field value</span>\n\n<span class="mk">LAYER 3 \u2014 Validation Gate:</span>\n  <span class="mv">Before outputting, verify:</span>\n  <span class="mv">  \u2713 All FORMAT fields populated</span>\n  <span class="mv">  \u2713 Tone consistent throughout</span>\n  <span class="mv">  \u2717 If fails \u2192 trigger FALLBACK_RESPONSE</span>\n\n<span class="mk">FALLBACK_RESPONSE:</span> <span class="mv">"I need clarification on [field] before proceeding."</span>',promptR:'Three clearly labelled layers, each with a distinct function. Layer 1 classifies intent. Layer 2 executes. Layer 3 validates. The fallback response is pre-defined so the model never invents its own error handling.',process:[{t:'Define the Intent Layer',d:'Separate what the user WANTS from what the AI needs to do. Build a parser that classifies task_type, tone, depth, audience from any input \u2014 before a single word of output is generated.'},{t:'Write the Execution Prompt',d:"The prompt doesn't change \u2014 users don't write prompts. The system injects the right execution template based on intent classification. One prompt per output type."},{t:'Add the Validation Gate',d:'Before returning output, the model self-checks against a schema. Missing fields trigger fallback, not failure. The error handling is designed, not improvised.'},{t:'Test edge cases deliberately',d:'Ambiguous inputs, missing context, conflicting tone/depth combos \u2014 each handled by pre-defined fallback logic rather than random hallucination.'}],demoOpts:['Marketing copy (casual, Gen Z)','Technical brief (expert, engineers)','Edge case \u2014 ambiguous input'],demoPrompts:['Write a product description for noise-cancelling headphones.\nTone: casual | Audience: Gen Z | Depth: surface\nFormat: headline + 2 bullets + CTA','Summarize noise-cancelling technology.\nTone: precise | Audience: engineers | Depth: expert\nFormat: headline + mechanism + 3 key specs + limitation','Write something about headphones.'],deliv:'Delivered: A reusable 3-layer prompt system. Includes intent classification template, execution prompt library (5 output types), validation gate logic, and pre-written fallback response set. Usable by non-technical users immediately.',proof:'The Live Demo shows the 3-layer system on real inputs \u2014 including the edge case where ambiguous input triggers the validation fallback. Observe intent classification, execution consistency, and fallback behaviour across all 3 scenarios.'},
+  {id:'hitl',short:'HITL Workflow',num:'02',title:'Human-in-the-Loop AI Workflow',desc:'AI handles volume. Humans handle judgment. A checkpoint system that knows exactly where one stops and the other starts.',tags:[['human-in-loop','b'],['escalation','g'],['decision-logic','a'],['workflow','r']],kpis:[{v:'3',l:'Validation checkpoints'},{v:'Defined',l:'AI vs human boundaries'},{v:'Auto',l:'Confidence-based routing'}],arch:[[{t:'AI Draft',c:'ne'},{t:'\u2192',c:'a'},{t:'Checkpoint 1: Confidence Check',c:'nv'}],[{t:'HIGH \u2192 Auto-approve',c:'no'},{t:'  |  ',c:'a'},{t:'MEDIUM/LOW \u2192 Human Review',c:'nh'}],[{t:'Human Review',c:'nh'},{t:'\u2192',c:'a'},{t:'Approve / Edit / Escalate',c:'nn'},{t:'\u2192',c:'a'},{t:'Final Output',c:'no'}]],archR:"The failure mode in AI workflows isn't bad outputs \u2014 it's auto-approved bad outputs. Every AI action carries a machine-readable confidence signal. Routing logic uses that signal, not human eyeballs, to decide what needs review.",prompt:'<span class="mc"># HITL Workflow \u2014 AI Decision Engine</span>\n<span class="mk">TASK:</span> <span class="mv">Process the input and produce a draft. Append a CONFIDENCE SIGNAL block.</span>\n\n<span class="mk">CONFIDENCE_SIGNAL format:</span>\n  <span class="mv">CONFIDENCE: [HIGH | MEDIUM | LOW]</span>\n  <span class="mv">REASON: [one sentence]</span>\n  <span class="mv">HUMAN_REVIEW_NEEDED: [YES | NO]</span>\n  <span class="mv">ESCALATION_PATH: [who should review \u2014 if applicable]</span>\n\n<span class="mk">Routing rules:</span>\n  <span class="mv">HIGH   = factual, clear scope, no ambiguity \u2192 auto-approve eligible</span>\n  <span class="mv">MEDIUM = inference required, minor assumptions \u2192 flag for scan</span>\n  <span class="mv">LOW    = missing data, conflicting signals, legal/sensitive \u2192 require human</span>\n\n<span class="mk">NEVER:</span>\n  <span class="mv">- Present speculation as fact</span>\n  <span class="mv">- Omit the CONFIDENCE_SIGNAL block</span>\n  <span class="mv">- Escalate without a stated reason</span>',promptR:'The CONFIDENCE_SIGNAL block is written for programmatic parsing, not human reading. HIGH/MEDIUM/LOW maps directly to routing rules. ESCALATION_PATH ensures the handoff carries context \u2014 not just a flag.',process:[{t:'Map the decision boundary',d:'List every decision in the workflow. Mark each: AI-safe (high volume, rule-based) vs. human-required (judgment, legal, emotional). The boundary is explicit, not assumed.'},{t:'Build confidence signals into prompts',d:'Every AI output includes a machine-readable confidence block \u2014 designed for downstream routing logic to parse, not for humans to read manually.'},{t:'Define escalation paths explicitly',d:'Not just "escalate" \u2014 escalate to WHO, with WHAT context, via WHICH channel. Removes ambiguity from the handoff.'},{t:'Test the failure modes',d:'What happens if confidence is MEDIUM on a batch of 200? Is there a human buffer? Build that buffer into the workflow design before you need it.'}],demoOpts:['Clear task \u2192 HIGH confidence','Ambiguous input \u2192 MEDIUM confidence','Sensitive escalation \u2192 LOW confidence'],demoPrompts:['Summarize this feedback: "The onboarding was smooth, the UI is clean, but the export feature is slow."\n\nOutput: 1-sentence summary + full CONFIDENCE SIGNAL block.','A user wrote: "It\'s fine."\n\nRate their satisfaction and draft a follow-up response. Include full CONFIDENCE SIGNAL block.','A user says: "I want a refund, this is unacceptable."\n\nDraft a response. Assess whether human review is needed. Include full CONFIDENCE SIGNAL block.'],deliv:'Delivered: Workflow specification with AI/human decision boundaries, confidence signal template, escalation path matrix, and example prompts for 3 use-case categories. Includes routing logic spec for implementation in any workflow tool.',proof:'The Live Demo generates actual CONFIDENCE_SIGNAL blocks with HIGH/MEDIUM/LOW routing decisions. The sensitive input scenario demonstrates the escalation path in action \u2014 observable, not described.'},
+  {id:'stack',short:'Content Stack',num:'03',title:'AI Prompt Stack for Content Consistency',desc:'Embedded constraints that control tone, reasoning depth, and structure \u2014 so 50 pieces of content feel like they came from one voice.',tags:[['tone-control','b'],['content','g'],['constraints','a'],['self-eval','r']],kpis:[{v:'Locked',l:'Tone across all outputs'},{v:'Built-in',l:'Self-evaluation layer'},{v:'\u2193 60\u201380%',l:'Manual editing rounds'}],arch:[[{t:'Topic Input',c:'ni'},{t:'\u2192',c:'a'},{t:'Tone Profile Injection',c:'nn'},{t:'\u2192',c:'a'},{t:'Depth Selector',c:'nn'}],[{t:'Depth Selector',c:'nn'},{t:'\u2192',c:'a'},{t:'Structure Template',c:'ne'},{t:'\u2192',c:'a'},{t:'LLM Generate',c:'nn'}],[{t:'LLM Generate',c:'nn'},{t:'\u2192',c:'a'},{t:'Self-Eval Prompt',c:'nv'},{t:'\u2192',c:'a'},{t:'Score + Publish',c:'no'}]],archR:"Content inconsistency is a constraints problem, not a creativity problem. The more precisely you define what NOT to do, the less variance you get. The self-evaluation layer means the model catches its own violations before you see them.",prompt:'<span class="mc"># Content Consistency Stack \u2014 System Prompt</span>\n<span class="mk">BRAND_VOICE:</span> <span class="mv">Direct, confident, no jargon, never condescending.</span>\n<span class="mv">Think: smart friend, not textbook.</span>\n\n<span class="mk">TONE_CONSTRAINTS:</span>\n  <span class="mv">\u2713 Short sentences (avg \u226418 words)</span>\n  <span class="mv">\u2713 Active voice only</span>\n  <span class="mv">\u2717 No filler phrases ("In today\'s world...", "It\'s worth noting...")</span>\n  <span class="mv">\u2717 No hedging ("might", "could possibly", "perhaps")</span>\n\n<span class="mk">STRUCTURE_TEMPLATE:</span>\n  <span class="mv">Hook (1 sentence) \u2192 Core insight (2-3 sentences) \u2192 Implication (1 sentence)</span>\n\n<span class="mk">SELF-EVAL before output:</span>\n  <span class="mv">Rate: [Clarity 1-5] [Brand fit 1-5] [Insight density 1-5]</span>\n  <span class="mv">If any score \u22643 \u2192 rewrite that section before returning.</span>\n  <span class="mv">Show scores with the final output.</span>',promptR:'BRAND_VOICE is defined in behavioural terms, not adjectives. "Active voice only" is enforceable. "Professional" is not. The SELF-EVAL runs inside the same completion \u2014 the model evaluates its own output before returning.',process:[{t:'Define the brand voice in constraint language',d:'Not "sound professional" \u2014 actual rules. Active voice only. Sentence length cap. Forbidden phrases list. These become enforcement layers, not suggestions.'},{t:'Separate tone from structure',d:'Tone controls HOW you say it. Structure controls the SHAPE. Separating them lets you mix and match output formats without breaking the voice.'},{t:'Embed the evaluation prompt',d:'The same model that generates content also evaluates it before returning. A score below threshold triggers an automatic rewrite pass \u2014 not a human edit.'},{t:'Build topic-agnostic templates',d:"The system doesn't care if it's a blog post or a product description. The tone and structure rules apply universally. Swap the topic, same architecture."}],demoOpts:['LinkedIn post (medium depth)','Twitter/X thread opener (max 280 chars)','Email subject line variants (5)'],demoPrompts:['Write a LinkedIn post about why most AI tools fail in enterprise.\nBrand voice: direct, confident, active voice, \u226418-word sentences, no filler.\nStructure: Hook \u2192 Core insight \u2192 Implication.\nThen self-evaluate with scores.','Write an X thread opener (max 280 chars) about prompt engineering being a systems problem, not a skill.\nBrand voice: direct, no jargon, active voice.\nThen self-evaluate with scores.','Generate 5 email subject lines for: "A guide to AI prompt architecture for non-technical teams."\nBrand voice: direct, confident.\nRate each 1-5 on Clarity and Brand fit. Recommend the best one.'],deliv:'Delivered: Brand voice specification in constraint format, tone enforcement prompt, structure template library for 6 content formats, and self-evaluation rubric. Fully documented and immediately deployable.',proof:'The Live Demo shows the same brand voice system applied across 3 different content formats. Compare outputs \u2014 tone, sentence length, and structure are consistent. Self-evaluation scores visible in every output.'},
+  {id:'factory',short:'Content Factory',num:'04',title:'AI Content Factory (System Build)',desc:'A multi-step LLM pipeline that turns one idea into 20\u201350 content pieces in a single session with ~70% less manual effort.',tags:[['pipeline','b'],['multi-step','g'],['volume','a'],['automation','r']],kpis:[{v:'20\u201350',l:'Outputs per session'},{v:'~70%',l:'Manual effort reduced'},{v:'5-step',l:'Modular pipeline'}],arch:[[{t:'Seed Idea',c:'ni'},{t:'\u2192',c:'a'},{t:'Ideation Engine',c:'nn'},{t:'\u2192',c:'a'},{t:'10 Angle Variants',c:'ne'}],[{t:'Angle Selected',c:'ne'},{t:'\u2192',c:'a'},{t:'Script Generator',c:'nn'},{t:'\u2192',c:'a'},{t:'Caption Stack',c:'nn'}],[{t:'Caption Stack',c:'nn'},{t:'\u2192',c:'a'},{t:'Format Adapter',c:'nn'},{t:'\u2192',c:'a'},{t:'Batch Package',c:'no'}]],archR:"Most people use AI for one output at a time. The factory model inverts this: one seed idea, five pipeline stages, batch output. The modular design means any step can be skipped or run in isolation \u2014 it's not a rigid sequence.",prompt:'<span class="mc"># Content Factory \u2014 Pipeline Orchestrator</span>\n<span class="mk">PIPELINE_STEP:</span> <span class="mv">{{STEP_ID}}</span>\n\n<span class="ml">## STEP 1 \u2014 IDEATION</span>\n<span class="mv">Input: [SEED_TOPIC]</span>\n<span class="mv">Output: 10 content angles:</span>\n<span class="mv">Angle N: [hook] | [format] | [audience: broad/niche/expert]</span>\n\n<span class="ml">## STEP 2 \u2014 SCRIPT</span>\n<span class="mv">Input: [ANGLE]. Output: Script in [SELECTED_FORMAT].</span>\n<span class="mv">Sections: Intro | Core | CTA</span>\n\n<span class="ml">## STEP 3 \u2014 CAPTION STACK</span>\n<span class="mv">From script, extract 5 captions for:</span>\n<span class="mv">LinkedIn | Twitter/X | Instagram | Email subject | Short video</span>\n\n<span class="ml">## STEP 4 \u2014 FORMAT ADAPTATION</span>\n<span class="mv">Adapt [CORE_CONTENT] to [TARGET_FORMAT].</span>\n<span class="mv">Preserve: key insight | CTA | brand voice</span>\n<span class="mv">Adjust: length | structure | hook style</span>\n\n<span class="ml">## STEP 5 \u2014 BATCH PACKAGE</span>\n<span class="mv">Compile all. Label by: step | platform | format | word_count</span>',promptR:'Each pipeline step has explicit Input/Output specs. The {{PARAMS}} notation shows where variables are injected. Step 5 is the often-missed design decision \u2014 packaging everything into a labelled, usable format is engineering work.',process:[{t:'Decompose content creation into discrete steps',d:'Not "write content" \u2014 Ideation \u2192 Scripting \u2192 Caption extraction \u2192 Format adaptation \u2192 Packaging. Each step has defined inputs and outputs.'},{t:'Make each step independently reusable',d:'Step 3 (captions) can run standalone without steps 1-2. The pipeline is modular, not linear-only. You can enter at any step with existing content.'},{t:'Parameterize format and platform',d:"The system doesn't know it's making LinkedIn posts. It knows it's adapting core content to a constraint profile. Swap the platform, same architecture."},{t:'Build the batch packaging step',d:'Step 5 compiles everything into a labelled, ready-to-use package. No hunting through chat history. One output, everything organised.'}],demoOpts:['Step 1 \u2014 Ideation (10 angles)','Step 3 \u2014 Caption stack (5 platforms)','Step 5 \u2014 Batch audit'],demoPrompts:['PIPELINE STEP 1 \u2014 IDEATION\nSeed: "Most people use AI wrong \u2014 they treat it like a search engine."\n\nGenerate 10 content angles.\nFormat: Angle N: [hook] | [format] | [audience]','PIPELINE STEP 3 \u2014 CAPTION STACK\nCore insight: "Prompt engineering is a systems design problem. The prompt is the last thing you should write, not the first."\n\nGenerate 5 captions for: LinkedIn | Twitter/X | Instagram | Email subject | Short video description.','PIPELINE STEP 5 \u2014 BATCH AUDIT\nTopic: "AI productivity for non-technical founders"\n\nList 6 outputs. For each: format | platform | word count | confidence 1-5 | publish-ready?'],deliv:'Delivered: 5-step pipeline prompt set, each parameterised with input/output specs. Includes ideation engine, script generator, caption stack, format adapter, and batch packaging template. Documented for non-technical operators.',proof:'The Live Demo runs individual pipeline steps \u2014 Step 1 (10 angles in structured format) and Step 3 (captions across 5 platforms) operating exactly as designed. Outputs are immediately usable without editing.'},
+  {id:'tos',short:'Talking Object Studio',num:'05',title:'Talking Object Studio (Custom GPT System)',desc:'A Custom GPT that generates character-driven object narratives \u2014 persona control, tone constraints, structured output, zero randomness.',tags:[['custom-gpt','b'],['persona','g'],['narrative','a'],['output-control','r']],kpis:[{v:'3-layer',l:'Context + behavior + output'},{v:'Locked',l:'Output randomness eliminated'},{v:'Unique',l:'Character-per-object system'}],arch:[[{t:'Object Input',c:'ni'},{t:'\u2192',c:'a'},{t:'Persona Generator',c:'nn'},{t:'\u2192',c:'a'},{t:'Character Profile',c:'ne'}],[{t:'Character Profile',c:'ne'},{t:'\u2192',c:'a'},{t:'Tone Constraint Layer',c:'nv'},{t:'\u2192',c:'a'},{t:'Narrative Engine',c:'nn'}],[{t:'Narrative Engine',c:'nn'},{t:'\u2192',c:'a'},{t:'Output Format Rules',c:'nn'},{t:'\u2192',c:'a'},{t:'Script + Card',c:'no'}]],archR:'Custom GPTs fail when the system prompt is too loose. The Talking Object Studio uses constraint density as its core tool \u2014 persona derivation rules, narrative arc enforcement, explicitly banned moves. Less creative freedom = more creative consistency.',prompt:'<span class="mc"># Talking Object Studio \u2014 Custom GPT System Prompt</span>\n<span class="mk">ROLE:</span> <span class="mv">You are an object-persona narrator.</span>\n<span class="mv">Every object has a personality. Your job is to find it and write from inside it.</span>\n\n<span class="mk">PERSONA_GENERATION (auto-run for each object):</span>\n  <span class="mv">Name: [object-type derived character name]</span>\n  <span class="mv">Personality: [2 traits from function] + [1 contrasting trait]</span>\n  <span class="mv">Tone: [formal | casual | weary | eager | philosophical | sardonic]</span>\n  <span class="mv">Perspective: First person. The object is AWARE it is an object.</span>\n\n<span class="mk">NARRATIVE_RULES:</span>\n  <span class="mv">\u2713 Object references its physical reality (weight, material, location, use)</span>\n  <span class="mv">\u2713 Emotional arc: setup \u2192 tension \u2192 insight \u2192 close</span>\n  <span class="mv">\u2717 Never break character</span>\n  <span class="mv">\u2717 No generic anthropomorphism (never "if I could walk...")</span>\n\n<span class="mk">OUTPUT_FORMAT:</span>\n  <span class="mv">CHARACTER CARD: [Name | Trait1 | Trait2 | Tone]</span>\n  <span class="mv">SCRIPT: [60-90 words, first person, formatted for voiceover]</span>',promptR:'The PERSONA_GENERATION block runs automatically \u2014 it\'s not optional. The NARRATIVE_RULES section uses both positive (\u2713) and negative (\u2717) constraints. Negative constraints do more work: banning "if I could walk" eliminates an entire class of generic outputs in one line.',process:[{t:'Derive persona from function, not clich\u00e9',d:"An office chair isn't cheerful. It's load-bearing, enduring, quietly resentful. Persona comes from what the object DOES and EXPERIENCES, not cartoon logic."},{t:'Build the 3-layer prompt stack',d:'Layer 1: context (what object, where, when). Layer 2: behavior rules (tone, perspective, constraints). Layer 3: output format (character card + script). Each layer does one job.'},{t:'Eliminate randomness through constraint density',d:'The more specific the rules, the less the model wanders. Narrative arc is enforced. Physical reality is required. Generic moves are explicitly banned.'},{t:'Format for downstream use',d:'Output is a CHARACTER CARD + formatted script. Ready to hand to a voiceover artist or video editor without editing.'}],demoOpts:['The office chair monologue','The unopened notebook','The last sticky note'],demoPrompts:['Object: An old office chair in a startup office.\nGenerate: CHARACTER CARD + 70-word first-person voiceover script.\nFollow all narrative rules: physical reality + emotional arc + no generic anthropomorphism.','Object: A premium notebook that has never been written in \u2014 bought 2 years ago.\nGenerate: CHARACTER CARD + 70-word script.\nTone: philosophical. Object is aware it is an object. Follow all narrative rules.','Object: The last sticky note in a pack, watching all its siblings get used.\nGenerate: CHARACTER CARD + 70-word voiceover script.\nTone: sardonic. Follow all narrative rules strictly.'],deliv:'Delivered: Custom GPT system prompt (deployment-ready), persona generation framework, narrative rules library, and output format templates for 3 use-cases (voiceover, social, brand story). Character card template included.',proof:'The Live Demo generates full character cards and formatted voiceover scripts. Compare all 3 outputs \u2014 persona derivation and narrative arc are consistent. No generic anthropomorphism. Physical reality referenced in every script.'}
+];
+
+var PITCH=[
+  {hl:"Your team can use AI consistently. Right now, they can't.",sub:"Every person on your team prompts differently. You get different outputs, different quality, different formats. This system fixes that \u2014 once.",pts:["One prompt architecture that works for your whole team, regardless of their AI experience","Output consistency goes up. The 'why did it do that?' conversations go down.","Non-technical team members can run AI workflows without prompt knowledge","Validation layer catches bad outputs before they reach downstream work","Delivered as a deployable system \u2014 not advice, not guidelines, a working system"],price:"Project-based \u00b7 scoped after diagnostic",who:"Teams of 5+ using AI tools inconsistently. Marketing teams where 'just prompt it' has produced unusable outputs. Anyone who has said 'the AI gave us something totally different last time.'",buying:"You're buying a prompt system, not a consultation. The output is a deployable 3-layer architecture specific to your team's use-cases, tested against your edge cases, with documentation your team can actually use."},
+  {hl:"AI does the volume. Your team does the judgment. Right now it's the opposite.",sub:"Most teams use AI to help with decisions, then manually check everything anyway. A HITL system defines exactly what AI handles alone \u2014 and automates the routing.",pts:["Every AI output comes with a machine-readable confidence signal","High-confidence outputs flow automatically. Low-confidence ones route to the right person.","Escalation paths are defined in the system, not decided ad-hoc","Reduces manual review time by removing the need to review everything","Works inside your existing workflow tools \u2014 this is logic design, not software"],price:"Project-based \u00b7 scoped after diagnostic",who:"Teams with AI-assisted processes that still require 100% human review because no one trusts the output. Customer support ops, content review teams, data processing workflows.",buying:"A workflow specification with decision boundaries, confidence signal templates, escalation matrix, and prompt set. Implemented in your workflow environment with documented routing logic."},
+  {hl:"50 pieces of content. One voice. No editing rounds.",sub:"Content inconsistency isn't a talent problem. It's a constraints problem. This system locks tone, structure, and quality into the prompt \u2014 so every output sounds like one writer.",pts:["Brand voice defined in behavioural rules, not adjectives","Self-evaluation layer catches violations before you see them","Works across formats \u2014 posts, emails, scripts, descriptions \u2014 same voice","Reduces manual editing rounds by 60\u201380% in tested use-cases","Hand it to any team member, AI expert or not"],price:"Project-based \u00b7 scoped after diagnostic",who:"Content teams, marketing leads, solo founders producing at volume. Brands where 'AI content sounds like AI' is a real problem. Anyone producing more than 10 pieces per week.",buying:"Brand voice specification in constraint format, tone enforcement prompt, structure template library for your content formats, and self-evaluation rubric. Fully documented and immediately deployable."},
+  {hl:"One idea. 50 outputs. One session.",sub:"You're not short of ideas. You're short of execution bandwidth. The Content Factory turns a single seed idea into a full batch of ready-to-use content \u2014 across formats and platforms.",pts:["5-step modular pipeline: ideation \u2192 script \u2192 captions \u2192 format adaptation \u2192 packaging","20\u201350 outputs per session depending on depth settings","Each step is independently reusable \u2014 run Step 3 alone if you already have a script","Outputs are labelled and packaged \u2014 no hunting through a chat history","~70% reduction in manual production effort in tested workflows"],price:"Project-based \u00b7 scoped after diagnostic",who:"Content creators, social media teams, newsletter operators, course creators. Anyone producing multi-format content who manually rewrites the same core idea for different platforms.",buying:"The complete 5-step prompt pipeline, parameterised for your content formats and platforms, with operator documentation. Includes a batch packaging template and session workflow guide."},
+  {hl:"Your objects have personalities. This system finds them.",sub:"The Talking Object Studio generates character-driven narratives for any object \u2014 with zero randomness. Same persona logic, same narrative structure, same quality \u2014 every time.",pts:["Persona derivation from the object's function, not generic cartoon logic","Three-layer prompt stack: context + behavior rules + output format","Output is voiceover-ready \u2014 no editing for format or structure","Narrative arc enforced: setup \u2192 tension \u2192 insight \u2192 close","Character card system enables series production across multiple objects"],price:"Project-based \u00b7 scoped after diagnostic",who:"Brands doing object-led content. Creative agencies. Video producers working on product storytelling. Marketers who want distinctive character-driven content at scale.",buying:"The Custom GPT system prompt (deployment-ready), persona generation framework, narrative rules library, and output format templates for 3 use-cases. Ready to deploy in ChatGPT or any compatible platform."}
+];
+
+var activeP=0,activeTab='arch',activePitch=0,typTimer=null;
+
+function buildNav(){
+  document.getElementById('proj-nav').innerHTML=PROJECTS.map((p,i)=>`<button class="pnav-btn ${i===activeP?'active':''}" onclick="selP(${i})"><span class="pnav-num">${p.num}</span>${p.short}</button>`).join('');
+}
+
+function selP(i){activeP=i;activeTab='arch';buildNav();renderProject();}
+
+function renderProject(){
+  var p=PROJECTS[activeP];
+  var tabs=[{id:'arch',l:'Architecture'},{id:'prompt',l:'System Prompt'},{id:'process',l:'Process'},{id:'demo',l:'Live Demo'},{id:'kpi',l:'KPIs'}];
+  document.getElementById('proj-display').innerHTML=`<div class="proj-card"><div class="proj-header"><div class="proj-badge">${p.num} / 05</div><div class="proj-title">${p.title}</div><div class="proj-desc">${p.desc}</div><div class="proj-tags">${p.tags.map(([t,c])=>`<span class="tag t${c}">${t}</span>`).join('')}</div></div><div class="proj-tabs">${tabs.map(t=>`<button class="ptab ${t.id===activeTab?'active':''}" onclick="selTab('${t.id}')">${t.l}</button>`).join('')}</div><div class="tab-body" id="tab-body">${getTabContent()}</div></div>`;
+}
+
+function selTab(t){activeTab=t;var tb=document.getElementById('tab-body');if(tb)tb.innerHTML=getTabContent();document.querySelectorAll('.ptab').forEach(el=>el.classList.toggle('active',el.textContent.toLowerCase().includes(t.slice(0,3))||el.onclick.toString().includes("'"+t+"'")));}
+
+function getTabContent(){
+  var p=PROJECTS[activeP];
+  if(activeTab==='arch')return`<div class="sec-label">System Architecture</div><div class="arch-flow">${p.arch.map(row=>`<div class="arch-row">${row.map(b=>b.c==='a'?`<span class="arch-arr">${b.t}</span>`:`<span class="arch-node ${b.c}">${b.t}</span>`).join('')}</div>`).join('')}</div><div class="info-box"><div class="info-label">Design rationale</div><div class="info-text">${p.archR}</div></div>`;
+  if(activeTab==='prompt')return`<div class="sec-label">Actual System Prompt</div><div class="mono-block">${p.prompt}</div><div class="info-box"><div class="info-label">Why it's structured this way</div><div class="info-text">${p.promptR}</div></div>`;
+  if(activeTab==='process')return`<div class="sec-label">Build Process</div><div class="process-list">${p.process.map((s,i)=>`<div class="process-item"><div class="pstep-n">${i+1}</div><div><div class="pstep-t">${s.t}</div><div class="pstep-d">${s.d}</div></div></div>`).join('')}</div>`;
+  if(activeTab==='demo')return`<div class="sec-label">Live Demo</div><div class="demo-panel"><div class="demo-ctrl"><select class="demo-sel" id="dsel" onchange="upPrev()">${p.demoOpts.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select><button class="run-btn" id="rbtn" onclick="runDemo()">&#9654; Run</button></div><div class="sec-label" style="margin-bottom:.4rem">Prompt injected:</div><div class="prompt-preview" id="dprev">${esc(p.demoPrompts[0])}</div><div class="sec-label" style="margin-bottom:.4rem">Output:</div><div class="output-area idle" id="dout">Select a scenario above and click Run \u25b6 to see the system in action.</div></div>`;
+  if(activeTab==='kpi')return`<div class="sec-label">Key Performance Indicators</div><div class="kpi-grid">${p.kpis.map(k=>`<div class="kpi-card"><div class="kpi-val">${k.v}</div><div class="kpi-lbl">${k.l}</div></div>`).join('')}</div><div class="del-box"><div class="del-t">Deliverable</div><div class="del-d">${p.deliv}</div></div><div class="del-box"><div class="del-t">Proof of work</div><div class="del-d">${p.proof}</div></div>`;
+  return '';
+}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function upPrev(){
+  var p=PROJECTS[activeP],i=parseInt(document.getElementById('dsel').value);
+  document.getElementById('dprev').textContent=p.demoPrompts[i];
+  var o=document.getElementById('dout');o.className='output-area idle';o.textContent='Click Run \u25b6 to generate output.';
+}
+
+function runDemo(){
+  var p=PROJECTS[activeP],i=parseInt(document.getElementById('dsel').value);
+  var resp=DEMOS[activeP][i];
+  var out=document.getElementById('dout'),btn=document.getElementById('rbtn');
+  if(!out||!btn||btn.disabled)return;
+  if(typTimer)clearTimeout(typTimer);
+  btn.disabled=true;btn.textContent='\u23f3';
+  out.className='output-area';out.innerHTML='<span class="cursor-blink"></span>';
+  var idx=0,speed=9;
+  function type(){
+    if(idx<resp.length){
+      var cur=out.querySelector('.cursor-blink');
+      if(cur)out.insertBefore(document.createTextNode(resp[idx]),cur);
+      idx++;typTimer=setTimeout(type,speed);
+    }else{
+      var cur=out.querySelector('.cursor-blink');if(cur)cur.remove();
+      btn.disabled=false;btn.innerHTML='&#9654; Run';
+    }
+  }
+  setTimeout(type,300);
+}
+
+function buildPitchGrid(){
+  document.getElementById('pitch-grid').innerHTML=PROJECTS.map((p,i)=>`<div class="pitch-sm ${i===activePitch?'sel':''}" onclick="selPitch(${i})"><div class="pc-num">${p.num}</div><div class="pc-t">${p.title}</div><div class="pc-d">${p.desc.slice(0,85)}...</div></div>`).join('');
+  renderPitch();
+}
+
+function selPitch(i){activePitch=i;buildPitchGrid();}
+
+function renderPitch(){
+  var d=PITCH[activePitch],p=PROJECTS[activePitch];
+  var subj=encodeURIComponent('Engagement Enquiry: '+p.title);
+  var body=encodeURIComponent('Hi Sourabh,\n\nI\u2019m interested in the '+p.title+' engagement.\n\nCould we have a quick call to discuss scope?\n\nBest,');
+  document.getElementById('pitch-full').innerHTML=`<div class="pitch-full"><div class="pitch-hl">${d.hl}</div><div class="pitch-sub">${d.sub}</div><ul class="pitch-pts">${d.pts.map(pt=>`<li>${pt}</li>`).join('')}</ul><div class="pitch-bot"><div class="pitch-price">${d.price}</div><button class="pitch-cta" onclick="window.location.href='mailto:work.sourabhkalra@gmail.com?subject=${subj}&body=${body}'">Enquire via email \u2192</button></div></div><div class="pitch-info-grid"><div class="del-box"><div class="del-t">What you\u2019re buying</div><div class="del-d" style="margin-top:.4rem">${d.buying}</div></div><div class="del-box"><div class="del-t">Who this is for</div><div class="del-d" style="margin-top:.4rem">${d.who}</div></div></div>`;
+}
+
+buildNav();renderProject();buildPitchGrid();
+</script>
+</body>
+</html>
